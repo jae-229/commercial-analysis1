@@ -21,7 +21,17 @@ st.set_page_config(
 )
 
 # Windows 한글 폰트 설정
-plt.rcParams["font.family"] = ["Malgun Gothic", "AppleGothic", "DejaVu Sans"]
+font_path = "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"
+
+if Path(font_path).exists():
+    font_manager.fontManager.addfont(font_path)
+    font_name = font_manager.FontProperties(
+        fname=font_path
+    ).get_name()
+    plt.rcParams["font.family"] = font_name
+else:
+    plt.rcParams["font.family"] = "DejaVu Sans"
+
 plt.rcParams["axes.unicode_minus"] = False
 
 DEFAULT_CSV = "서울시 상권분석서비스(길단위인구-상권).csv"
