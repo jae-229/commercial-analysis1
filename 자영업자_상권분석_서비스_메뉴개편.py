@@ -10,6 +10,7 @@ import io
 import pandas as pd
 import streamlit as st
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 
 # -----------------------------
 # 기본 설정
